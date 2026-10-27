@@ -69,9 +69,9 @@ if ! node scripts/test-check-report.mjs >"$LOGD/report.log" 2>&1; then
 fi
 echo "[pre-commit] ✅ 报告机检器测试通过"
 
-# 5. shell 语法（含仓库级 scripts/：verify-install 的回归测试本身就是 shell 脚本，
-#    语法错要在这里挡住，而不是等到发布时才发现门禁从没跑过）
-for f in skills/adversarial-review/scripts/*.sh scripts/*.sh; do
+# 5. shell 语法（含仓库级 scripts/ 与 demo/：verify-install 的回归测试本身就是 shell
+#    脚本、demo 也是访客会直接执行的 shell，语法错要在这里挡住，而不是等到发布时才发现）
+for f in skills/adversarial-review/scripts/*.sh scripts/*.sh demo/*.sh; do
   bash -n "$f" || fail "shell 语法错误: $f"
 done
 echo "[pre-commit] ✅ shell 语法通过"

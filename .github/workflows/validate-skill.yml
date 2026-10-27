@@ -56,10 +56,14 @@ jobs:
       - name: 校验 shell 脚本语法
         run: |
           set -euo pipefail
-          for f in skills/adversarial-review/scripts/*.sh scripts/*.sh; do bash -n "$f"; done
+          for f in skills/adversarial-review/scripts/*.sh scripts/*.sh demo/*.sh; do bash -n "$f"; done
 
       - name: 安装脚本的回归测试（多安装根一致性，v2.5.1）
         run: bash scripts/test-verify-install.sh
+
+      - name: demo 脚本的回归测试（红要真红、绿要真绿，issue #4）
+        # 不进 pre-commit：demo 内部要跑整条 pre-commit，挂进钩子会自我递归
+        run: node scripts/test-demo-scripts.mjs
 
       - name: 校验 PowerShell 脚本语法
         shell: pwsh

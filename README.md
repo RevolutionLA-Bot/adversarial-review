@@ -16,6 +16,8 @@
 
 ## 先说最有说服力的一件事
 
+**30 秒亲手把门弄红**：`bash demo/01-inject-defect.sh` —— 在一个临时沙箱里注入一个真实缺陷，然后在你自己机器上看门禁以 exit 1 把它拦下。全程不碰你的工作区，沙箱结束即删除。
+
 **这个 skill 抓到过它自己作者的错——不是一次，是每一轮版本发布前都抓一次。而且最狠的一次，是它顺手把"作者引以为豪的自检门禁"也被证明是摆设。**
 
 | 我犯的错 | 谁抓到的 |
@@ -494,6 +496,8 @@ docs/review/
 adversarial-review/
 ├── README.md / README.en.md
 ├── CONTRIBUTING.md                    ← 判据强度元规则（改判据必须同时提交什么）
+├── demo/                              ← 30 秒亲手把门弄红（自包含沙箱，不碰工作区）
+│   └── 01-inject-defect.sh
 ├── skills/
 │   └── adversarial-review/          ← skill 本体（skills.sh 规范结构）
 │       ├── SKILL.md                 ← 主文件
@@ -509,6 +513,7 @@ adversarial-review/
 │   ├── test-validate-skill.mjs      ← 校验器回归测试
 │   ├── test-check-report.mjs        ← 报告机检器的回归测试
 │   ├── test-verify-install.sh       ← 装机自检脚本的回归测试
+│   ├── test-demo-scripts.mjs        ← demo 脚本的回归测试（红要真红、绿要真绿）
 │   ├── test-mutations.mjs           ← 突变测试（给校验器与机检器分别下毒）
 │   ├── check-docs.mjs               ← 文档数字主张守护
 │   └── check-links.mjs              ← markdown 链接检查

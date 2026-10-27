@@ -20,7 +20,8 @@
 
 ## 其他约定
 
-- 回归测试：`node scripts/test-validate-skill.mjs`、`node scripts/test-check-report.mjs`、`bash scripts/test-verify-install.sh`；突变测试：`node scripts/test-mutations.mjs`（只对临时副本下毒，工作区文件字节必须不变）。
+- 回归测试：`node scripts/test-validate-skill.mjs`、`node scripts/test-check-report.mjs`、`bash scripts/test-verify-install.sh`、`node scripts/test-demo-scripts.mjs`；突变测试：`node scripts/test-mutations.mjs`（只对临时副本下毒，工作区文件字节必须不变）。
+- demo 脚本（`demo/`）是**唯一给访客亲手跑的东西**，所以它也要有能失败的检查：`scripts/test-demo-scripts.mjs` 断言"注入后门以 1 退出"、"同一道门在干净副本上以 0 退出"、以及"门没红时 demo 必须自己报错"。**它不挂进 `pre-commit`**——demo 内部要跑整条 pre-commit，挂进钩子会自我递归；它在 CI 里跑。改 demo 的注入点、输出文案或退出码语义时，必须同步改这条测试。
 - 文档一致性：`node scripts/check-docs.mjs`。它把文档里的数字当主张对账，改任何计数都要同步改文档，否则提交被钩子挡住。
 - 演示与战绩必须是真实 stdout，不允许手改或伪造。写进 README 的每条命令都要能原样重跑；省略只能写在命令里（`grep -vE`），不能写在剪贴板里。
 - 报告总表格式改动必须同步 `skills/adversarial-review/references/prompt-templates.md`、`scripts/check-docs.mjs` 与 `check-report.mjs`，并在 `SKILL.md` 里留一句能力边界（**这个检查器看不见什么**）。

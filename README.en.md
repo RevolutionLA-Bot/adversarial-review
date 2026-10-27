@@ -16,6 +16,8 @@
 
 ## The most convincing thing about this skill
 
+**Make the gate fail yourself, in 30 seconds**: `bash demo/01-inject-defect.sh` — it injects a real defect into a throwaway sandbox and shows the gate rejecting it with exit 1 on your own machine. Your working tree is never touched; the sandbox deletes itself.
+
 **It caught its own author's mistakes — not once, but before every release. The harshest round also proved that the author's prided self-check gates had blind spots.**
 
 | Mistake I made | Who caught it |
@@ -507,11 +509,14 @@ adversarial-review/
 │       ├── examples/                ← one compliant sample + one pre-rule historical sample
 │       └── scripts/                 ← install, verify & report-lint scripts (shipped)
 ├── CONTRIBUTING.md                    ← the judge-strength meta-rule (what a new predicate must ship with)
+├── demo/                              ← make the gate fail yourself in 30 seconds (self-contained sandbox)
+│   └── 01-inject-defect.sh
 ├── scripts/                         ← repo-level tooling (not installed with the skill)
 │   ├── validate-skill.mjs           ← Agent Skills spec validator
 │   ├── test-validate-skill.mjs      ← validator regression tests
 │   ├── test-check-report.mjs        ← report linter regression tests
 │   ├── test-verify-install.sh       ← installer self-check regression tests
+│   ├── test-demo-scripts.mjs        ← demo regression tests (red must be real, green must be real)
 │   ├── test-mutations.mjs           ← mutation testing (26 injected defects)
 │   ├── check-docs.mjs               ← doc numeric-claim guard
 │   └── check-links.mjs              ← markdown link checker
