@@ -2,6 +2,21 @@
 
 本文件格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [2.5.3] - 2026-11-16
+
+**这一版修的是上一版自己立的规矩里，唯一没被机器看着的那一半：URL 钉住了 tag，脚本却没照着 tag 装。** v2.5.2 把一行流全部改锚到发布 tag，README 也写明了理由——"一行流装的是你看不见的当下最新"。但 `install.sh` 里 `REF="main"`，`git clone --depth 1` 取默认分支：用户 `curl` 到的是那个 tag 上的**脚本**，装进去的是 `main` 上**此刻**的内容。于是那句"锚定在已评审的发布版本上"只在 URL 上是真的，装下来的东西不是。这正是本项目反复抓的同一类缺陷：**声明被守住了一半，剩下那一半没人看守，而它恰好是真正生效的那一半。**
+
+### Fixed
+
+- **安装器真正按 tag 装内容**（`install.sh` / `install.ps1`）：新增 `VERSION` 常量并由它推导 `REF="v${VERSION}"`；`git clone` 加 `--branch "${REF}"`，tag 不存在就明确失败，**不悄悄退回 `main`**。无 git 的 contents API 兜底同样走 `REF`，两条路径装的是同一个版本。
+- **GitCode raw 403 的归因更正**：v2.5.2 的注释与 CHANGELOG 把它写成"SKILL.md / install.ps1 / CHANGELOG.md 按路径确定性 403"。实测不是——**是按 blob 的索引延迟**：新 push 的 blob 在发版后头几分钟返回 403「暂不支持预览」，索引完成后转 200（本次实测 `install.sh` 新 blob 由 403 变 200 用了约 30 秒，中间只是打开了一次 blob 页面并读了一次 contents API）；同一个文件在旧 tag 上一直 200。这比"某几个文件永远坏"更麻烦：它正好落在**发版当下用户去装**的那个窗口里，所以兜底不建在 raw 上是对的，理由得写对。
+- **`check-docs.mjs` 新增两条守护**：① `install.sh` 的 `VERSION` 与 `install.ps1` 的 `$Version` 必须等于 CHANGELOG 最新条目（发版最容易漏的就是改 URL、改 SKILL.md、忘改安装器）；② 两个安装器的 `git clone` 必须带 `--branch`/`--branch $Ref`，否则 `VERSION` 只是个没人读的常量。两条都是**先能判红再加**：把 `--branch` 去掉、把 `VERSION` 改成旧值，各自被抓到。
+- **v2.5.2 的 CHANGELOG 与代码不一致，此处更正**：那版把无 git 兜底写成"`git/trees` 列树 + 逐文件取 **raw**"，实际发布的是 **contents API**（因为当时观察到 raw 对部分文件 403，而 contents 对同一批文件全部 200）。以代码为准；差异不在于写法，在于后者**不依赖 raw 是否已索引**。
+
+### Changed
+
+- README（双语）补一句把口径说清：钉住的不只是脚本，`git clone --branch` 让装下来的**内容**也是那个 tag。
+
 ## [2.5.2] - 2026-11-16
 
 **主仓从 GitHub 迁到 GitCode，而"搬家"这件事本身暴露了一个此前没人验证过的假设：一行流之所以能用，不是因为仓库在哪，是因为取文件的通道通。** 原 GitHub 账号已停用（`git ls-remote` 返回 `Your account is suspended`，API 404），仓库与全部 tag 随之不可达——也就是说 README 里那几条 `curl … | bash` 在迁移开始前就已经全部是死链，只是没人去跑。本版把 GitCode 的取文件通道路线逐条实测后重写，并把"只改一半"变成门禁能抓的缺陷。

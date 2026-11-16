@@ -12,10 +12,13 @@ $RepoOwner = "LLLAAAAA"
 $RepoName  = "adversarial-review"
 $RepoUrl   = "https://gitcode.com/$RepoOwner/$RepoName.git"
 # GitCode 没有可匿名访问的归档端点（archive/codeload 全返回 SPA 的 HTML 外壳），
-# 且 raw 对 SKILL.md 这类文件稳定 403「暂不支持预览」——所以无 git 时走 contents API。
+# 且 raw 对新 push 的 blob 有索引延迟（发版头几分钟 403「暂不支持预览」）——
+# 所以无 git 时走 contents API，不依赖 raw 是否已索引。
 $ApiTree     = "https://api.gitcode.com/api/v5/repos/$RepoOwner/$RepoName/git/trees"
 $ApiContents = "https://api.gitcode.com/api/v5/repos/$RepoOwner/$RepoName/contents"
-$Ref         = "main"
+# 装哪个版本由常量决定，而不是由"当时 main 长什么样"决定（与 install.sh 对齐）。
+$Version     = "2.5.3"
+$Ref         = "v$Version"
 # skills.sh 结构：skill 位于仓库的 skills/<name>/ 子目录
 $SkillSub  = "skills/$SkillName"
 # 归一化目标目录（去尾部分隔符），再推导备份根：
@@ -47,13 +50,14 @@ New-Item -ItemType Directory -Force -Path $tmp | Out-Null
 try {
     $hasGit = $null -ne (Get-Command git -ErrorAction SilentlyContinue)
     if ($hasGit) {
-        git clone --depth 1 $RepoUrl (Join-Path $tmp "repo") 2>&1 | Out-Null
-        if ($LASTEXITCODE -ne 0) { Write-Fail "git clone failed. Check network access to $RepoUrl" }
+        # --branch $Ref：装的是本脚本钉住的发布版本内容，不是 main 上"此刻最新"的提交。
+        git clone --depth 1 --branch $Ref $RepoUrl (Join-Path $tmp "repo") 2>&1 | Out-Null
+        if ($LASTEXITCODE -ne 0) { Write-Fail "git clone failed at ref $Ref. Tag missing, or no network access to $RepoUrl" }
     }
     else {
         Write-Warn2 "git not found, falling back to file-by-file download (GitCode API)"
         # 按仓库树逐文件取 contents API：GitCode 无可匿名访问的归档端点，
-        # 且 raw 对 SKILL.md 稳定 403；写死文件清单又会在上游新增文件时静默漏装。
+        # 写死文件清单又会在上游新增文件时静默漏装。
         # per_page 必须显式给：默认一页只回 20 条，超过即**静默截断**。
         $tree   = Invoke-RestMethod -Uri "${ApiTree}/${Ref}?recursive=1&per_page=100" -UseBasicParsing
         $prefix = "$SkillSub/"

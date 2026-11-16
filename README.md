@@ -281,18 +281,18 @@ Copy-Item -Recurse -Force ".\adversarial-review\skills\adversarial-review" "$env
 
 ### 方式三：一行安装脚本
 
-脚本锚定在**已评审的发布版本**上（`v2.5.2`），不指向 `main`——一行流装的是"你看不见的当下最新"，而 `main` 上任何一次未评审的提交都会顺着管道进你的 skill 目录。
+脚本锚定在**已评审的发布版本**上（`v2.5.3`），不指向 `main`——一行流装的是"你看不见的当下最新"，而 `main` 上任何一次未评审的提交都会顺着管道进你的 skill 目录。钉住的不只是**脚本**：脚本内部执行 `git clone --branch v2.5.3`，装下来的内容也是这个 tag 的，不是当时 `main` 长什么样。
 
 **先看再跑**（两步，30 秒）：
 
 ```bash
 # 第 1 步：先把脚本读一遍（它会写到哪个目录、动了你已有的安装怎么办，全在里头）
-curl -fsSL https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.2/skills/adversarial-review/scripts/install.sh | less
+curl -fsSL https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.3/skills/adversarial-review/scripts/install.sh | less
 ```
 
 ```bash
 # 第 2 步：确认无误后再执行
-curl -fsSL https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.2/skills/adversarial-review/scripts/install.sh | bash
+curl -fsSL https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.3/skills/adversarial-review/scripts/install.sh | bash
 ```
 
 <details>
@@ -300,13 +300,13 @@ curl -fsSL https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.2/skills
 
 ```powershell
 # 第 1 步：先看
-irm https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.2/skills/adversarial-review/scripts/install.ps1 | more
+irm https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.3/skills/adversarial-review/scripts/install.ps1 | more
 # 第 2 步：再跑
-irm https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.2/skills/adversarial-review/scripts/install.ps1 | iex
+irm https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.3/skills/adversarial-review/scripts/install.ps1 | iex
 ```
 </details>
 
-> 这个版本号不是手写的：`check-docs.mjs` 会把上面两条 URL 里的 `v2.5.2` 与 CHANGELOG 最新版本号对账，改一处忘另一处就提交不了；它同时**拒绝任何残留的 GitHub raw 链接**，半迁移留下的死链同样过不了门禁。
+> 这个版本号不是手写的：`check-docs.mjs` 会把上面两条 URL 里的 `v2.5.3` 与 CHANGELOG 最新版本号对账，改一处忘另一处就提交不了；它同时**拒绝任何残留的 GitHub raw 链接**，半迁移留下的死链同样过不了门禁。
 
 > 已有安装时，脚本会把旧副本**备份到 skills 目录之外的 `skill-backups/`** 再覆盖——你本地的自定义修改不会丢，备份也不会滞留成"抢路由的幽灵 skill"。备份只保留最近 3 份。
 

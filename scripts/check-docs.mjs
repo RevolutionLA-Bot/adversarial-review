@@ -48,6 +48,8 @@ const PRECOMMIT = join(ROOT, ".githooks/pre-commit");
 const TEST_VALIDATOR = join(ROOT, "scripts/test-validate-skill.mjs");
 const TEST_REPORTLINT = join(ROOT, "scripts/test-check-report.mjs");
 const TEST_MUTATIONS = join(ROOT, "scripts/test-mutations.mjs");
+const INSTALL_SH = join(ROOT, "skills/adversarial-review/scripts/install.sh");
+const INSTALL_PS1 = join(ROOT, "skills/adversarial-review/scripts/install.ps1");
 
 const read = (f) => readFileSync(f, "utf8").replace(/\r\n/g, "\n");
 const rel = (f) => f.slice(ROOT.length + 1).replace(/\\/g, "/");
@@ -538,6 +540,44 @@ if (skillVersion && changelogVersion && skillVersion !== changelogVersion) {
   );
 } else if (skillVersion) {
   checked.push(`SKILL.md version == CHANGELOG 最新条目 = ${skillVersion} ✅`);
+}
+
+// 安装器钉住的版本必须等于 CHANGELOG 最新条目。
+// README 里那 4 条 URL 的 ref 由上一组守住，但如果 install.sh 自己的 VERSION
+// 忘了跟，用户 curl 到的脚本会去装另一个 tag（或退回 main）——
+// "钉住已评审的发布版本"就只剩 URL 上是真的，装下来的东西不是。
+// 发版时最容易漏的就是这个：改 URL、改 SKILL.md、忘改安装器。
+for (const [file, re, what] of [
+  [INSTALL_SH, /^VERSION="([^"]+)"/m, "install.sh 的 VERSION"],
+  [INSTALL_PS1, /^\$Version\s*=\s*"([^"]+)"/m, "install.ps1 的 $Version"],
+]) {
+  const m = re.exec(read(file));
+  if (!m) {
+    failures.push(`${rel(file)} 未解析到${what} —— 提取错位`);
+    continue;
+  }
+  if (changelogVersion && m[1] !== changelogVersion) {
+    failures.push(
+      `${rel(file)} 钉住的版本 ${m[1]} != CHANGELOG 最新条目 ${changelogVersion}（发版漏改安装器）`
+    );
+  } else {
+    checked.push(`${what} == CHANGELOG 最新条目 = ${m[1]} ✅`);
+  }
+}
+// 光有 VERSION 不够：clone 必须真的切到 tag，否则 VERSION 只是个没人读的常量。
+{
+  const sh = read(INSTALL_SH);
+  if (!/git clone[^\n]*--branch\s+"\$\{REF\}"/.test(sh)) {
+    failures.push(`${rel(INSTALL_SH)} 的 git clone 未带 --branch "\${REF}" —— 装的是 main 而非钉住的 tag`);
+  } else {
+    checked.push('install.sh 的 git clone 切到钉住的 REF ✅');
+  }
+  const ps1 = read(INSTALL_PS1);
+  if (!/git clone[^\n]*--branch\s+\$Ref/.test(ps1)) {
+    failures.push(`${rel(INSTALL_PS1)} 的 git clone 未带 --branch $Ref —— 装的是 main 而非钉住的 tag`);
+  } else {
+    checked.push('install.ps1 的 git clone 切到钉住的 $Ref ✅');
+  }
 }
 
 // 提取错位防护（新主张组）：句式一改、覆盖就悄悄归零，这里要求它必须仍有贡献

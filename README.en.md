@@ -284,18 +284,18 @@ Copy-Item -Recurse -Force ".\adversarial-review\skills\adversarial-review" "$env
 
 ### Option 3 — one-line installer
 
-The URLs are pinned to a **reviewed release tag** (`v2.5.2`), not to `main` — a one-liner pointed at `main` pipes whatever unreviewed commit landed an hour ago straight into your skills directory.
+The URLs are pinned to a **reviewed release tag** (`v2.5.3`), not to `main` — a one-liner pointed at `main` pipes whatever unreviewed commit landed an hour ago straight into your skills directory. What's pinned isn't just the script: it runs `git clone --branch v2.5.3`, so the **content** installed is that tag too, not whatever `main` happens to look like.
 
 **Read it, then run it** (two steps, ~30 seconds):
 
 ```bash
 # Step 1: read the script first — where it writes, what it does to an existing install
-curl -fsSL https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.2/skills/adversarial-review/scripts/install.sh | less
+curl -fsSL https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.3/skills/adversarial-review/scripts/install.sh | less
 ```
 
 ```bash
 # Step 2: run it once you agree with what you read
-curl -fsSL https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.2/skills/adversarial-review/scripts/install.sh | bash
+curl -fsSL https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.3/skills/adversarial-review/scripts/install.sh | bash
 ```
 
 <details>
@@ -303,9 +303,9 @@ curl -fsSL https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.2/skills
 
 ```powershell
 # Step 1: read
-irm https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.2/skills/adversarial-review/scripts/install.ps1 | more
+irm https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.3/skills/adversarial-review/scripts/install.ps1 | more
 # Step 2: run
-irm https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.2/skills/adversarial-review/scripts/install.ps1 | iex
+irm https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.3/skills/adversarial-review/scripts/install.ps1 | iex
 ```
 </details>
 
