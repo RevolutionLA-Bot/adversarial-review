@@ -265,7 +265,7 @@ Listing: <https://www.skills.sh/revolutionla/adversarial-review>. Searching skil
 ### Option 2 — manual copy
 
 ```bash
-git clone https://github.com/RevolutionLA/adversarial-review.git
+git clone https://gitcode.com/LLLAAAAA/adversarial-review.git
 
 # Note: the skill lives under skills/<name>/ in the repo
 mkdir -p ~/.claude/skills
@@ -276,7 +276,7 @@ cp -r adversarial-review/skills/adversarial-review ~/.claude/skills/
 <summary>Windows (PowerShell)</summary>
 
 ```powershell
-git clone https://github.com/RevolutionLA/adversarial-review.git
+git clone https://gitcode.com/LLLAAAAA/adversarial-review.git
 New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude\skills" | Out-Null
 Copy-Item -Recurse -Force ".\adversarial-review\skills\adversarial-review" "$env:USERPROFILE\.claude\skills\"
 ```
@@ -284,18 +284,18 @@ Copy-Item -Recurse -Force ".\adversarial-review\skills\adversarial-review" "$env
 
 ### Option 3 — one-line installer
 
-The URLs are pinned to a **reviewed release tag** (`v2.5.1`), not to `main` — a one-liner pointed at `main` pipes whatever unreviewed commit landed an hour ago straight into your skills directory.
+The URLs are pinned to a **reviewed release tag** (`v2.5.2`), not to `main` — a one-liner pointed at `main` pipes whatever unreviewed commit landed an hour ago straight into your skills directory.
 
 **Read it, then run it** (two steps, ~30 seconds):
 
 ```bash
 # Step 1: read the script first — where it writes, what it does to an existing install
-curl -fsSL https://raw.githubusercontent.com/RevolutionLA/adversarial-review/v2.5.1/skills/adversarial-review/scripts/install.sh | less
+curl -fsSL https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.2/skills/adversarial-review/scripts/install.sh | less
 ```
 
 ```bash
 # Step 2: run it once you agree with what you read
-curl -fsSL https://raw.githubusercontent.com/RevolutionLA/adversarial-review/v2.5.1/skills/adversarial-review/scripts/install.sh | bash
+curl -fsSL https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.2/skills/adversarial-review/scripts/install.sh | bash
 ```
 
 <details>
@@ -303,9 +303,9 @@ curl -fsSL https://raw.githubusercontent.com/RevolutionLA/adversarial-review/v2.
 
 ```powershell
 # Step 1: read
-irm https://raw.githubusercontent.com/RevolutionLA/adversarial-review/v2.5.1/skills/adversarial-review/scripts/install.ps1 | more
+irm https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.2/skills/adversarial-review/scripts/install.ps1 | more
 # Step 2: run
-irm https://raw.githubusercontent.com/RevolutionLA/adversarial-review/v2.5.1/skills/adversarial-review/scripts/install.ps1 | iex
+irm https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.2/skills/adversarial-review/scripts/install.ps1 | iex
 ```
 </details>
 
@@ -529,9 +529,9 @@ adversarial-review/
 
 ## Related projects
 
-- [RevolutionLA homepage](https://revolutionla.github.io/) — navigation site for all org repositories; every description line on the site is machine-checked by `check-claims.py` and kept in sync with each repo's README
-- [ascend-assistant](https://github.com/RevolutionLA/ascend-assistant) — Agent Skill for operating Ascend NPU servers
-- [dsh-dream-skin](https://github.com/RevolutionLA/dsh-dream-skin) — Themable skin plugin for DeepSeek Harness
+- [RevolutionLA homepage](https://gitcode.com/LLLAAAAA/RevolutionLA.github.io) — navigation site for all org repositories (source repo; the original GitHub Pages site went offline with the old account); every description line on the site is machine-checked by `check-claims.py` and kept in sync with each repo's README
+- [ascend-assistant](https://gitcode.com/LLLAAAAA/ascend-assistant) — Agent Skill for operating Ascend NPU servers
+- [dsh-dream-skin](https://gitcode.com/LLLAAAAA/dsh-dream-skin) — Themable skin plugin for DeepSeek Harness
 
 ---
 

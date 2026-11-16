@@ -492,12 +492,24 @@ function scanNumericClaims(file, text, { lineOffset = 0 } = {}) {
 
   // install 一行流：URL 在 ```bash 代码块里，但那是**给读者复制的指令**，
   // 不是逐字引用的工具输出，所以它必须参与对账（R12：钉在已评审的 tag 上）。
+  // v2.5.2 主仓迁到 GitCode 后，判据只认 GitCode 的 raw 形状：
+  //   https://raw.gitcode.com/<owner>/<repo>/raw/<ref>/<path>
+  // 并且**主动**把残留的 GitHub raw 链接判红——只改一半的迁移会留下一条
+  // 永远不会被执行的死链接，那比没有链接更误导。ref 用捕获组取，不靠 split 下标
+  // （两家的 URL 层级不同，下标法必然错位）。
   lines.forEach((line, i) => {
     const want = changelogVersion ? `v${changelogVersion}` : null;
     for (const m of line.matchAll(/https?:\/\/\S+/g)) {
-      if (!/^https?:\/\/raw\.githubusercontent\.com\/[^/\s]+\/[^/\s]+\/[^/\s]+\/.*install\.(sh|ps1)/.test(m[0])) continue;
+      if (/^https?:\/\/raw\.githubusercontent\.com\/[^/\s]+\/adversarial-review\//.test(m[0])) {
+        failures.push(
+          `${rel(file)}:${i + 1 + lineOffset} 仍指向已停用的 GitHub raw（主仓已迁 GitCode）—— 换不成可用链接就删掉，别留死链`
+        );
+        continue;
+      }
+      const gc = /^https?:\/\/raw\.gitcode\.com\/[^/\s]+\/[^/\s]+\/raw\/([^/\s]+)\/.*install\.(sh|ps1)/.exec(m[0]);
+      if (!gc) continue;
       hits.installUrl++;
-      const ref = m[0].split("/")[5];
+      const ref = gc[1];
       assert(file, i + 1 + lineOffset, "install 一行流锚定的 ref", want, ref, null);
     }
     // 正文里"锚定在 `vX.Y.Z`"这种**独立反引号包住的裸 tag**同样是主张（本次文档自审抓到：

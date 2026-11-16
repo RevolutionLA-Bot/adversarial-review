@@ -2,6 +2,27 @@
 
 本文件格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [2.5.2] - 2026-11-16
+
+**主仓从 GitHub 迁到 GitCode，而"搬家"这件事本身暴露了一个此前没人验证过的假设：一行流之所以能用，不是因为仓库在哪，是因为取文件的通道通。** 原 GitHub 账号已停用（`git ls-remote` 返回 `Your account is suspended`，API 404），仓库与全部 tag 随之不可达——也就是说 README 里那几条 `curl … | bash` 在迁移开始前就已经全部是死链，只是没人去跑。本版把 GitCode 的取文件通道路线逐条实测后重写，并把"只改一半"变成门禁能抓的缺陷。
+
+### Changed
+
+- **主仓 URL 全量替换**：`github.com/RevolutionLA/adversarial-review` → `gitcode.com/LLLAAAAA/adversarial-review`，覆盖 clone、raw 一行流、issue 链接与相关项目链接（双语）。
+- **安装一行流改锚 `v2.5.2`**：`raw.githubusercontent.com/<owner>/<repo>/<ref>/…` → `raw.gitcode.com/<owner>/<repo>/raw/<ref>/…`。两家 URL 的层级不同，`check-docs.mjs` 取 ref 的方式由 `split("/")[5]` 改为正则捕获组——按下标取在新形状上会静默错位，而错位的后果是这条主张悄悄失效。
+- **`check-docs.mjs` 只认 GitCode 形状，并主动判红 GitHub 残留**：半迁移留下的死链比没有链接更误导（前者看起来还能用），现在带 `文件:行号` 报出来。
+
+### Fixed
+
+- **无 git 时的安装兜底**（`install.sh` / `install.ps1`）：原来走 `codeload.github.com` 的 tar/zip，随 GitHub 停用一起失效。GitCode 的 `/archive/…`、`/-/archive/…`、`codeload` 三类归档地址实测**全部返回 SPA 的 HTML 外壳**（匿名与带 token 都一样），没有可用的免登录归档下载；改为 `git/trees?recursive=1` 列树 + 逐文件取 raw（该 API 匿名可读，实测返回真实 JSON）。写死文件清单的方案被否掉：上游新增文件会静默漏装，而这正是本项目最忌讳的那类"看起来装好了"。
+- **死链清理**：`revolutionla.github.io` 已 404，改指 GitCode 上的源码仓库；`ascend-assistant`、`dsh-dream-skin` 改指 GitCode 对应仓库。issue 模板里的 Discussions 入口改指 issues——GitCode 没有 Discussions。
+
+### 已知未完成（不假装已解决）
+
+- **CI 没有跟着搬**：`.github/workflows/validate-skill.yml` 在 GitCode 上不执行，那几道门禁目前只剩本地 `pre-commit` 与手工重跑。这不是文案问题，是**隔离级别的下降**，记录在此而不是留在"以后再说"。
+- **第三方分发管线仍以 GitHub 为上游**：`npx skills add RevolutionLA/adversarial-review`、skills.sh 与 SkillHub 的收录都锚在原仓库，不在本仓库能改的范围内，本版只标注不假装修好。
+- `docs/review/` 下的本地发布物料（`DISTRIBUTION-KIT.md`、`RELEASE-v2.5.1.md`）仍是 GitHub 链接：它们被 `.gitignore` 排除、不随包发布，属作者本地草稿，未动。
+
 ## [2.5.1] - 2026-09-27
 
 **这一版修的是我们自己发布 v2.5.0 时抓到的一个 shipped 缺陷，位置恰好在那台"防止装机验证骗人"的脚本里。** 按发布清单轮换三个本地安装根时，`verify-install.sh` 打印 `✅ 全部安装根版本一致（2.5.0）`——而 `~/.codex/skills` 那份当时确实是旧的：它的候选根清单里**没有 Codex 的根**，多根一致性检查于是静默跳过一份陈旧副本。这正是 v2.1 第三方评审 T1 抓过的"只验第一个命中根"换了个位置复活，也是 v2.5 归因里那条的老毛病：**兜底清单少一项，检查照样报绿。** 逐条回应见 `docs/REVIEW-2.4.0-RESPONSE.md`（T11）。

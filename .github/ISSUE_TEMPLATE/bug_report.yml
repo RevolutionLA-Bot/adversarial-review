@@ -43,7 +43,7 @@ body:
     attributes:
       label: skill 版本
       description: SKILL.md 头部 frontmatter 的 version（或安装时钉住的 tag）
-      placeholder: v2.5.1
+      placeholder: v2.5.2
   - type: input
     id: host
     attributes:

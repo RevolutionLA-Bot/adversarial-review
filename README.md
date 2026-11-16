@@ -262,7 +262,7 @@ npx skills add RevolutionLA/adversarial-review -a claude-code -a cursor -a openc
 ### 方式二：手动复制
 
 ```bash
-git clone https://github.com/RevolutionLA/adversarial-review.git
+git clone https://gitcode.com/LLLAAAAA/adversarial-review.git
 
 # 注意：skill 位于仓库的 skills/<name>/ 子目录下
 mkdir -p ~/.claude/skills
@@ -273,7 +273,7 @@ cp -r adversarial-review/skills/adversarial-review ~/.claude/skills/
 <summary>Windows (PowerShell)</summary>
 
 ```powershell
-git clone https://github.com/RevolutionLA/adversarial-review.git
+git clone https://gitcode.com/LLLAAAAA/adversarial-review.git
 New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude\skills" | Out-Null
 Copy-Item -Recurse -Force ".\adversarial-review\skills\adversarial-review" "$env:USERPROFILE\.claude\skills\"
 ```
@@ -281,18 +281,18 @@ Copy-Item -Recurse -Force ".\adversarial-review\skills\adversarial-review" "$env
 
 ### 方式三：一行安装脚本
 
-脚本锚定在**已评审的发布版本**上（`v2.5.1`），不指向 `main`——一行流装的是"你看不见的当下最新"，而 `main` 上任何一次未评审的提交都会顺着管道进你的 skill 目录。
+脚本锚定在**已评审的发布版本**上（`v2.5.2`），不指向 `main`——一行流装的是"你看不见的当下最新"，而 `main` 上任何一次未评审的提交都会顺着管道进你的 skill 目录。
 
 **先看再跑**（两步，30 秒）：
 
 ```bash
 # 第 1 步：先把脚本读一遍（它会写到哪个目录、动了你已有的安装怎么办，全在里头）
-curl -fsSL https://raw.githubusercontent.com/RevolutionLA/adversarial-review/v2.5.1/skills/adversarial-review/scripts/install.sh | less
+curl -fsSL https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.2/skills/adversarial-review/scripts/install.sh | less
 ```
 
 ```bash
 # 第 2 步：确认无误后再执行
-curl -fsSL https://raw.githubusercontent.com/RevolutionLA/adversarial-review/v2.5.1/skills/adversarial-review/scripts/install.sh | bash
+curl -fsSL https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.2/skills/adversarial-review/scripts/install.sh | bash
 ```
 
 <details>
@@ -300,13 +300,13 @@ curl -fsSL https://raw.githubusercontent.com/RevolutionLA/adversarial-review/v2.
 
 ```powershell
 # 第 1 步：先看
-irm https://raw.githubusercontent.com/RevolutionLA/adversarial-review/v2.5.1/skills/adversarial-review/scripts/install.ps1 | more
+irm https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.2/skills/adversarial-review/scripts/install.ps1 | more
 # 第 2 步：再跑
-irm https://raw.githubusercontent.com/RevolutionLA/adversarial-review/v2.5.1/skills/adversarial-review/scripts/install.ps1 | iex
+irm https://raw.gitcode.com/LLLAAAAA/adversarial-review/raw/v2.5.2/skills/adversarial-review/scripts/install.ps1 | iex
 ```
 </details>
 
-> 这个版本号不是手写的：`check-docs.mjs` 会把上面两条 URL 里的 `v2.5.1` 与 CHANGELOG 最新版本号对账，改一处忘另一处就提交不了。
+> 这个版本号不是手写的：`check-docs.mjs` 会把上面两条 URL 里的 `v2.5.2` 与 CHANGELOG 最新版本号对账，改一处忘另一处就提交不了；它同时**拒绝任何残留的 GitHub raw 链接**，半迁移留下的死链同样过不了门禁。
 
 > 已有安装时，脚本会把旧副本**备份到 skills 目录之外的 `skill-backups/`** 再覆盖——你本地的自定义修改不会丢，备份也不会滞留成"抢路由的幽灵 skill"。备份只保留最近 3 份。
 
@@ -528,9 +528,9 @@ adversarial-review/
 
 ## 相关项目
 
-- [RevolutionLA 项目主页](https://revolutionla.github.io/) —— 组织全部仓库的导航站，站内每句介绍都被 `check-claims.py` 机器对账，与各仓库 README 逐句同步
-- [ascend-assistant](https://github.com/RevolutionLA/ascend-assistant) —— 昇腾服务器助手 Agent Skill
-- [dsh-dream-skin](https://github.com/RevolutionLA/dsh-dream-skin) —— DeepSeek Harness 换肤插件
+- [RevolutionLA 项目主页](https://gitcode.com/LLLAAAAA/RevolutionLA.github.io) —— 组织全部仓库的导航站（源码仓库；原 GitHub Pages 站点随原账号停用已下线），站内每句介绍都被 `check-claims.py` 机器对账，与各仓库 README 逐句同步
+- [ascend-assistant](https://gitcode.com/LLLAAAAA/ascend-assistant) —— 昇腾服务器助手 Agent Skill
+- [dsh-dream-skin](https://gitcode.com/LLLAAAAA/dsh-dream-skin) —— DeepSeek Harness 换肤插件
 
 ---
 

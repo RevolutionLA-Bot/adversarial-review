@@ -7,7 +7,15 @@ param(
 $ErrorActionPreference = "Stop"
 
 $SkillName = "adversarial-review"
-$RepoUrl   = "https://github.com/RevolutionLA/adversarial-review.git"
+# v2.5.2 起主仓迁到 GitCode（原 GitHub 账号已停用，clone/raw 全部失效）。
+$RepoOwner = "LLLAAAAA"
+$RepoName  = "adversarial-review"
+$RepoUrl   = "https://gitcode.com/$RepoOwner/$RepoName.git"
+# GitCode 没有可匿名访问的归档端点（archive/codeload 全返回 SPA 的 HTML 外壳），
+# 且 raw 对 SKILL.md 这类文件稳定 403「暂不支持预览」——所以无 git 时走 contents API。
+$ApiTree     = "https://api.gitcode.com/api/v5/repos/$RepoOwner/$RepoName/git/trees"
+$ApiContents = "https://api.gitcode.com/api/v5/repos/$RepoOwner/$RepoName/contents"
+$Ref         = "main"
 # skills.sh 结构：skill 位于仓库的 skills/<name>/ 子目录
 $SkillSub  = "skills/$SkillName"
 # 归一化目标目录（去尾部分隔符），再推导备份根：
@@ -43,12 +51,21 @@ try {
         if ($LASTEXITCODE -ne 0) { Write-Fail "git clone failed. Check network access to $RepoUrl" }
     }
     else {
-        Write-Warn2 "git not found, falling back to zip download"
-        $zipUrl = "https://codeload.github.com/RevolutionLA/$SkillName/zip/refs/heads/main"
-        $zip    = Join-Path $tmp "skill.zip"
-        Invoke-WebRequest -Uri $zipUrl -OutFile $zip -UseBasicParsing
-        Expand-Archive -Path $zip -DestinationPath (Join-Path $tmp "x") -Force
-        Move-Item (Join-Path $tmp "x\$SkillName-main") (Join-Path $tmp "repo")
+        Write-Warn2 "git not found, falling back to file-by-file download (GitCode API)"
+        # 按仓库树逐文件取 contents API：GitCode 无可匿名访问的归档端点，
+        # 且 raw 对 SKILL.md 稳定 403；写死文件清单又会在上游新增文件时静默漏装。
+        # per_page 必须显式给：默认一页只回 20 条，超过即**静默截断**。
+        $tree   = Invoke-RestMethod -Uri "${ApiTree}/${Ref}?recursive=1&per_page=100" -UseBasicParsing
+        $prefix = "$SkillSub/"
+        $files  = @($tree.tree | Where-Object { $_.type -eq 'blob' -and $_.path -like "$prefix*" })
+        if ($files.Count -eq 0) { Write-Fail "GitCode tree listed no files under $SkillSub" }
+        foreach ($f in $files) {
+            $out = Join-Path (Join-Path $tmp "repo") ($f.path -replace '/', '\')
+            New-Item -ItemType Directory -Force -Path (Split-Path $out -Parent) | Out-Null
+            $meta  = Invoke-RestMethod -Uri "${ApiContents}/$($f.path)?ref=$Ref" -UseBasicParsing
+            $bytes = [Convert]::FromBase64String($meta.content)
+            [System.IO.File]::WriteAllBytes($out, $bytes)
+        }
     }
 
     $src = Join-Path $tmp ($SkillSub -replace '/', '\')

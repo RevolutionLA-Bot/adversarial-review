@@ -60,7 +60,7 @@ if [ "$code" -eq 1 ]; then
   exit 0
 elif [ "$code" -eq 0 ]; then
   printf '\033[31m门没红 —— 这是 demo 的 bug（注入点可能已被重命名），请提 issue：\033[0m\n'
-  printf 'https://github.com/RevolutionLA/adversarial-review/issues\n'
+  printf 'https://gitcode.com/LLLAAAAA/adversarial-review/issues\n'
   exit 1
 else
   printf '\033[33m无法判定 —— 门禁以 %s 退出（0/1 之外）。多半是环境缺 node 或 bash 版本过低，不是门本身的问题。\033[0m\n' "$code"
