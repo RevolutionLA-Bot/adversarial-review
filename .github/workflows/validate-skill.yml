@@ -1,3 +1,11 @@
+# ⚠️ 本工作流在 GitCode 上不会被触发
+#    仓库已迁到 GitCode（https://gitcode.com/LLLAAAAA/adversarial-review），
+#    GitCode 不执行 .github/workflows/ 下的任何文件 —— 这些 step 从未在平台上跑过。
+#    门禁本身没有失效，失效的只是「谁来自动跑」。
+#
+#    本地等价执行：bash scripts/check-all.sh
+#    （按顺序跑完 校验器回归 / 报告机检器回归 / 突变测试 / 规范校验 / 文档一致性 / 站内链接，
+#     任一判红即退出 1）
 name: validate-skill
 
 on:
