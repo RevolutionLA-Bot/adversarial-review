@@ -2,6 +2,8 @@
 
 **中文** · [English](README.en.md)
 
+> 同步维护于 [GitCode](https://gitcode.com/LLLAAAAA/adversarial-review) 与 [GitHub](https://github.com/RevolutionLA-Bot/adversarial-review)，两边内容保持一致，欢迎在任一平台提 Issue / PR。
+
 > 给 AI 编程 agent 的代码评审 skill：把"再仔细看一遍"换成**结构化的对抗关系**——敌意审查 → 独立审计 → 中立裁定。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)

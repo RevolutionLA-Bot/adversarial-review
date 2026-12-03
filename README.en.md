@@ -2,6 +2,8 @@
 
 [中文](README.md) · **English**
 
+> Maintained on both [GitCode](https://gitcode.com/LLLAAAAA/adversarial-review) and [GitHub](https://github.com/RevolutionLA-Bot/adversarial-review) — the two stay in sync; feel free to open issues or PRs on either.
+
 > An Agent Skill that replaces "let me look at this again" with **structured adversarial roles** — hostile audit → independent review → neutral adjudication.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
