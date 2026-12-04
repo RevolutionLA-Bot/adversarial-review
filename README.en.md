@@ -8,11 +8,11 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-blue.svg)](skills/adversarial-review/SKILL.md)
-[![skills.sh](https://img.shields.io/badge/skills.sh-adversarial--review-0b7285.svg)](https://www.skills.sh/revolutionla/adversarial-review)
+[![skills.sh](https://img.shields.io/badge/skills.sh-adversarial--review-0b7285.svg)](https://www.skills.sh/revolutionla-bot/adversarial-review)
 [![SkillHub curated](https://img.shields.io/badge/SkillHub-builtin--skill-2f6fed.svg)](https://github.com/iflytek/skillhub/tree/main/builtin-skills/skills/adversarial-review)
 [![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20DeepSeek%20Harness%20%7C%20Cursor%20%7C%20Codex-green.svg)](#compatibility)
 
-**Install**: `npx skills add RevolutionLA/adversarial-review` (see [Install](#install))
+**Install**: `npx skills add RevolutionLA-Bot/adversarial-review` (see [Install](#install))
 
 ---
 
@@ -230,7 +230,7 @@ The Third Party and the Adjudicator both look like "neutral third parties". The 
 
 | Channel | Status | Notes |
 |---|---|---|
-| `npx skills add RevolutionLA/adversarial-review` (skills.sh) | ✅ available | installs this repo's `main` |
+| `npx skills add RevolutionLA-Bot/adversarial-review` (skills.sh) | ✅ available | installs this repo's `main` |
 | [iflytek/skillhub](https://github.com/iflytek/skillhub) curated builtin package | ✅ merged (PR [#909](https://github.com/iflytek/skillhub/pull/909), merge `52b8401`, 2026-10-15T16:46Z) | `builtin-skills/catalog.json` pins `0d007a2` + `path: skills/adversarial-review`, declares version 2.5.1, MIT |
 | skillhub's immutable CDN artifact + runtime-manifest entry | ⏳ **not done** — in the maintainers' words before merging: "stay with maintainers and remain tracked as open items" | claiming "already distributed through the skillhub runtime" today would be **false** |
 
@@ -238,12 +238,12 @@ Only **one file** in the curated copy differs from this repository (`SKILL.md`),
 
 ```bash
 # 1) compare shared files blob by blob: all equal except SKILL.md (the documented curation edits)
-gh api "repos/RevolutionLA/adversarial-review/git/trees/0d007a2?recursive=1"   --jq '.tree[]|select(.path|startswith("skills/adversarial-review/"))|"\(.path[25:]) \(.sha)"'
+gh api "repos/RevolutionLA-Bot/adversarial-review/git/trees/0d007a2?recursive=1"   --jq '.tree[]|select(.path|startswith("skills/adversarial-review/"))|"\(.path[25:]) \(.sha)"'
 gh api "repos/iflytek/skillhub/git/trees/main:builtin-skills/skills/adversarial-review?recursive=1"   --jq '.tree[]|select(.type=="blob")|"\(.path) \(.sha)"'
 
 # 2) is the pinned commit the same content as tag v2.5.1? (the two shas must match)
-gh api "repos/RevolutionLA/adversarial-review/git/trees/0d007a2?recursive=1" --jq '.tree[]|select(.path=="skills/adversarial-review/SKILL.md").sha'
-gh api "repos/RevolutionLA/adversarial-review/git/trees/v2.5.1?recursive=1"  --jq '.tree[]|select(.path=="skills/adversarial-review/SKILL.md").sha'
+gh api "repos/RevolutionLA-Bot/adversarial-review/git/trees/0d007a2?recursive=1" --jq '.tree[]|select(.path=="skills/adversarial-review/SKILL.md").sha'
+gh api "repos/RevolutionLA-Bot/adversarial-review/git/trees/v2.5.1?recursive=1"  --jq '.tree[]|select(.path=="skills/adversarial-review/SKILL.md").sha'
 ```
 
 Measured here on 2026-10-17: both shas in group 2 are `d0688f26cd2e369ce3e2c16eed662f6008159c3b` (`0d007a2` is the docs-only commit right after the tag, so the skill content is v2.5.1's); in group 1 all 6 shared files match, and skillhub's `SKILL.md` is `270d7343e8c772e646b2a57edf55ad431e56592e`. **After each upstream release someone has to open a sync PR** to update the curated copy and the `catalog.json` pin — there is no automation for that step.
@@ -256,13 +256,13 @@ Measured here on 2026-10-17: both shas in group 2 are `d0688f26cd2e369ce3e2c16ee
 
 ```bash
 # Install to Claude Code
-npx skills add RevolutionLA/adversarial-review -a claude-code
+npx skills add RevolutionLA-Bot/adversarial-review -a claude-code
 
 # Install to several agents at once
-npx skills add RevolutionLA/adversarial-review -a claude-code -a cursor -a opencode
+npx skills add RevolutionLA-Bot/adversarial-review -a claude-code -a cursor -a opencode
 ```
 
-Listing: <https://www.skills.sh/revolutionla/adversarial-review>. Searching skills.sh for `adversarial review` **will not find us** — that index hard-caps results at the top 200 entries ranked by install count (re-measured 2026-10-15: the lowest listed entry has 4 installs and 62 entries match `adversarial-review`, so our single install sits past the cutoff; the first measurement on 09-27 was 3 installs / 57 entries). Use the direct link above, or `skills find adversarial --owner revolutionla`.
+Listing: <https://www.skills.sh/revolutionla-bot/adversarial-review>. Searching skills.sh for `adversarial review` **will not find us** — that index hard-caps results at the top 200 entries ranked by install count (re-measured 2026-10-15: the lowest listed entry has 4 installs and 62 entries match `adversarial-review`, so our single install sits past the cutoff; the first measurement on 09-27 was 3 installs / 57 entries). Use the direct link above, or `skills find adversarial --owner revolutionla`.
 
 ### Option 2 — manual copy
 
@@ -536,6 +536,14 @@ adversarial-review/
 - [dsh-dream-skin](https://gitcode.com/LLLAAAAA/dsh-dream-skin) — Themable skin plugin for DeepSeek Harness
 
 ---
+
+## Find me
+
+I'm Liu Ang (RevolutionLA) — I build local-first AI tools, open hardware and Ascend/NPU deployment tooling. This project is maintained on both [GitHub](https://github.com/RevolutionLA-Bot/adversarial-review) and [GitCode](https://gitcode.com/LLLAAAAA/adversarial-review).
+
+[GitHub profile](https://github.com/RevolutionLA-Bot) · [GitCode profile](https://gitcode.com/LLLAAAAA) · [Website](https://revolutionla-bot.github.io/) · WeChat official account:《理工男的内心骄傲》(Chinese)
+
+Questions? Open an issue. For collaborations, email [liuang0307@foxmail.com](mailto:liuang0307@foxmail.com).
 
 ## License
 

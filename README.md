@@ -8,11 +8,11 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-blue.svg)](skills/adversarial-review/SKILL.md)
-[![skills.sh](https://img.shields.io/badge/skills.sh-adversarial--review-0b7285.svg)](https://www.skills.sh/revolutionla/adversarial-review)
+[![skills.sh](https://img.shields.io/badge/skills.sh-adversarial--review-0b7285.svg)](https://www.skills.sh/revolutionla-bot/adversarial-review)
 [![SkillHub curated](https://img.shields.io/badge/SkillHub-builtin--skill-2f6fed.svg)](https://github.com/iflytek/skillhub/tree/main/builtin-skills/skills/adversarial-review)
 [![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20DeepSeek%20Harness%20%7C%20Cursor%20%7C%20Codex-green.svg)](#兼容性)
 
-**安装**：`npx skills add RevolutionLA/adversarial-review`（详见 [安装](#安装)）
+**安装**：`npx skills add RevolutionLA-Bot/adversarial-review`（详见 [安装](#安装)）
 
 ---
 
@@ -227,7 +227,7 @@ check-report: 1 条缺陷（第 5 行的总表），1 条声称实测（其中�
 
 | 渠道 | 状态 | 说明 |
 |---|---|---|
-| `npx skills add RevolutionLA/adversarial-review`（skills.sh） | ✅ 可用 | 装的是本仓库 `main` |
+| `npx skills add RevolutionLA-Bot/adversarial-review`（skills.sh） | ✅ 可用 | 装的是本仓库 `main` |
 | [iflytek/skillhub](https://github.com/iflytek/skillhub) 内置精选包 | ✅ 已收录（PR [#909](https://github.com/iflytek/skillhub/pull/909)，merge `52b8401`，2026-10-15T16:46Z） | `builtin-skills/catalog.json` 钉 `0d007a2` + `path: skills/adversarial-review`，声明版本 2.5.1、MIT |
 | skillhub 的不可变 CDN 产物 + runtime manifest 条目 | ⏳ **未完成**，按维护方在合并前的原话"stay with maintainers and remain tracked as open items" | 现在对外说"已随 skillhub 运行时分发"是**不实**的 |
 
@@ -235,12 +235,12 @@ check-report: 1 条缺陷（第 5 行的总表），1 条声称实测（其中�
 
 ```bash
 # 1) 共有文件逐 blob 对比：应全部相等，只有 SKILL.md 因策展改写而不同
-gh api "repos/RevolutionLA/adversarial-review/git/trees/0d007a2?recursive=1"   --jq '.tree[]|select(.path|startswith("skills/adversarial-review/"))|"\(.path[25:]) \(.sha)"'
+gh api "repos/RevolutionLA-Bot/adversarial-review/git/trees/0d007a2?recursive=1"   --jq '.tree[]|select(.path|startswith("skills/adversarial-review/"))|"\(.path[25:]) \(.sha)"'
 gh api "repos/iflytek/skillhub/git/trees/main:builtin-skills/skills/adversarial-review?recursive=1"   --jq '.tree[]|select(.type=="blob")|"\(.path) \(.sha)"'
 
 # 2) 钉住的 commit 是不是就是 v2.5.1 那份内容（两条 sha 应相同）
-gh api "repos/RevolutionLA/adversarial-review/git/trees/0d007a2?recursive=1" --jq '.tree[]|select(.path=="skills/adversarial-review/SKILL.md").sha'
-gh api "repos/RevolutionLA/adversarial-review/git/trees/v2.5.1?recursive=1"  --jq '.tree[]|select(.path=="skills/adversarial-review/SKILL.md").sha'
+gh api "repos/RevolutionLA-Bot/adversarial-review/git/trees/0d007a2?recursive=1" --jq '.tree[]|select(.path=="skills/adversarial-review/SKILL.md").sha'
+gh api "repos/RevolutionLA-Bot/adversarial-review/git/trees/v2.5.1?recursive=1"  --jq '.tree[]|select(.path=="skills/adversarial-review/SKILL.md").sha'
 ```
 
 2026-10-17 本机实跑：第 2 组两条均为 `d0688f26cd2e369ce3e2c16eed662f6008159c3b`（`0d007a2` 是 tag 之后仅改 README 的一笔，所以 skill 内容与 v2.5.1 同一份）；第 1 组 6 个共有文件全等，`SKILL.md` 在 skillhub 侧是 `270d7343e8c772e646b2a57edf55ad431e56592e`。**本仓库发新版后要提 sync PR** 更新那份精选副本与 `catalog.json` 的 pin——这一步目前没有自动化，靠人记得。
@@ -253,13 +253,13 @@ gh api "repos/RevolutionLA/adversarial-review/git/trees/v2.5.1?recursive=1"  --j
 
 ```bash
 # 装到 Claude Code
-npx skills add RevolutionLA/adversarial-review -a claude-code
+npx skills add RevolutionLA-Bot/adversarial-review -a claude-code
 
 # 一次装到多个 agent
-npx skills add RevolutionLA/adversarial-review -a claude-code -a cursor -a opencode
+npx skills add RevolutionLA-Bot/adversarial-review -a claude-code -a cursor -a opencode
 ```
 
-列表页：<https://www.skills.sh/revolutionla/adversarial-review>。在 skills.sh 上按关键词搜 `adversarial review` **搜不到我们**——那个索引按安装量硬截断前 200 条（2026-10-15 复测：200 条里入榜最低 4 次安装，命中 `adversarial-review` 的已有 62 条，而我们 1 次安装排在截断线之外；9-27 首次量的是 3 次 / 57 条），所以请用上面的直链，或 `skills find adversarial --owner revolutionla`。
+列表页：<https://www.skills.sh/revolutionla-bot/adversarial-review>。在 skills.sh 上按关键词搜 `adversarial review` **搜不到我们**——那个索引按安装量硬截断前 200 条（2026-10-15 复测：200 条里入榜最低 4 次安装，命中 `adversarial-review` 的已有 62 条，而我们 1 次安装排在截断线之外；9-27 首次量的是 3 次 / 57 条），所以请用上面的直链，或 `skills find adversarial --owner revolutionla`。
 
 ### 方式二：手动复制
 
@@ -536,6 +536,14 @@ adversarial-review/
 - [dsh-dream-skin](https://gitcode.com/LLLAAAAA/dsh-dream-skin) —— DeepSeek Harness 换肤插件
 
 ---
+
+## 找得到我 / Find me
+
+刘昂（RevolutionLA）—— 做本地优先的 AI 工具、开源硬件和昇腾部署。这个项目在 [GitHub](https://github.com/RevolutionLA-Bot/adversarial-review) 与 [GitCode](https://gitcode.com/LLLAAAAA/adversarial-review) 同步维护。
+
+[GitHub 主页](https://github.com/RevolutionLA-Bot) · [GitCode 主页](https://gitcode.com/LLLAAAAA) · [个人站](https://revolutionla-bot.github.io/) · 公众号《理工男的内心骄傲》
+
+有问题请开 Issue；想聊聊合作，欢迎邮件 [liuang0307@foxmail.com](mailto:liuang0307@foxmail.com)。
 
 ## License
 

@@ -21,7 +21,7 @@ body:
       label: 复现步骤
       description: 可原样粘贴运行的命令序列，与关键输出（不要手改输出）
       placeholder: |
-        npx skills add RevolutionLA/adversarial-review
+        npx skills add RevolutionLA-Bot/adversarial-review
         bash skills/adversarial-review/scripts/verify-install.sh
     validations:
       required: true
